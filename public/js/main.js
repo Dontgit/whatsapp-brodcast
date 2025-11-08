@@ -53,9 +53,9 @@ if (logoutBtn) {
                         'Content-Type': 'application/json'
                     }
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (data.success) {
                     showMessage('success', data.message);
                     setTimeout(() => {
@@ -82,7 +82,7 @@ function showMessage(type, message) {
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         `;
-        
+
         // Auto dismiss after 5 seconds
         setTimeout(() => {
             const alert = messageContainer.querySelector('.alert');

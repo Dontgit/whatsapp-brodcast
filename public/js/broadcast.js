@@ -5,18 +5,18 @@ const singleMessageForm = document.getElementById('single-message-form');
 if (singleMessageForm) {
     singleMessageForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const number = document.getElementById('single-number').value.trim();
         const message = document.getElementById('single-message').value.trim();
         const resultDiv = document.getElementById('single-result');
-        
+
         try {
             resultDiv.innerHTML = `
                 <div class="alert alert-info">
                     <i class="fas fa-spinner fa-spin"></i> Mengirim pesan...
                 </div>
             `;
-            
+
             const response = await fetch('/api/send-message', {
                 method: 'POST',
                 headers: {
@@ -24,9 +24,9 @@ if (singleMessageForm) {
                 },
                 body: JSON.stringify({ number, message })
             });
-            
+
             const data = await response.json();
-            
+
             if (data.success) {
                 resultDiv.innerHTML = `
                     <div class="alert alert-success">
@@ -57,7 +57,7 @@ const broadcastForm = document.getElementById('broadcast-form');
 if (broadcastForm) {
     broadcastForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const numbersText = document.getElementById('numbers').value.trim();
         const message = document.getElementById('broadcast-message').value.trim();
         const delay = document.getElementById('delay').value;
@@ -67,12 +67,12 @@ if (broadcastForm) {
         const progressInfo = document.getElementById('progress-info');
         const progressLog = document.getElementById('progress-log');
         const broadcastBtn = document.getElementById('broadcast-btn');
-        
+
         // Parse numbers
         const numbers = numbersText.split('\n')
             .map(num => num.trim())
             .filter(num => num.length > 0);
-        
+
         if (numbers.length === 0) {
             resultDiv.innerHTML = `
                 <div class="alert alert-danger">
@@ -81,7 +81,7 @@ if (broadcastForm) {
             `;
             return;
         }
-        
+
         try {
             // Show progress section
             progressSection.style.display = 'block';
@@ -91,7 +91,7 @@ if (broadcastForm) {
             progressLog.innerHTML = '';
             resultDiv.innerHTML = '';
             broadcastBtn.disabled = true;
-            
+
             const response = await fetch('/api/broadcast', {
                 method: 'POST',
                 headers: {
@@ -99,16 +99,16 @@ if (broadcastForm) {
                 },
                 body: JSON.stringify({ numbers, message, delay })
             });
-            
+
             const data = await response.json();
-            
+
             broadcastBtn.disabled = false;
-            
+
             if (data.success) {
                 const successCount = data.results.success.length;
                 const failedCount = data.results.failed.length;
                 const total = successCount + failedCount;
-                
+
                 resultDiv.innerHTML = `
                     <div class="alert alert-success">
                         <i class="fas fa-check-circle"></i> Broadcast selesai!<br>
@@ -116,7 +116,7 @@ if (broadcastForm) {
                         <strong>Gagal:</strong> ${failedCount}/${total}
                     </div>
                 `;
-                
+
                 // Show final results
                 if (data.results.failed.length > 0) {
                     let failedList = '<div class="mt-2"><strong>Nomor yang gagal:</strong><ul class="mb-0">';
@@ -150,23 +150,23 @@ socket.on('broadcast_progress', (data) => {
     const progressBar = document.getElementById('progress-bar');
     const progressInfo = document.getElementById('progress-info');
     const progressLog = document.getElementById('progress-log');
-    
+
     if (progressBar && progressInfo && progressLog) {
         const percentage = Math.round((data.current / data.total) * 100);
         progressBar.style.width = `${percentage}%`;
         progressBar.textContent = `${percentage}%`;
-        
+
         progressInfo.textContent = `Mengirim ke ${data.current} dari ${data.total} nomor...`;
-        
+
         const logItem = document.createElement('div');
         logItem.className = `log-item ${data.status}`;
-        
+
         if (data.status === 'success') {
             logItem.innerHTML = `<i class="fas fa-check"></i> ${data.number} - Berhasil`;
         } else {
             logItem.innerHTML = `<i class="fas fa-times"></i> ${data.number} - Gagal: ${data.error}`;
         }
-        
+
         progressLog.appendChild(logItem);
         progressLog.scrollTop = progressLog.scrollHeight;
     }
@@ -190,9 +190,9 @@ if (logoutBtn) {
                         'Content-Type': 'application/json'
                     }
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (data.success) {
                     alert(data.message);
                     window.location.href = '/';

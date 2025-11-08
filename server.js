@@ -79,9 +79,9 @@ client.initialize();
 
 // Routes
 app.get('/', (req, res) => {
-    res.render('index', { 
-        isClientReady, 
-        clientInfo 
+    res.render('index', {
+        isClientReady,
+        clientInfo
     });
 });
 
@@ -94,8 +94,8 @@ app.get('/broadcast', (req, res) => {
 
 // API Endpoints
 app.get('/api/status', (req, res) => {
-    res.json({ 
-        isReady: isClientReady, 
+    res.json({
+        isReady: isClientReady,
         clientInfo: clientInfo,
         qrCode: qrCodeData
     });
@@ -103,53 +103,53 @@ app.get('/api/status', (req, res) => {
 
 app.post('/api/send-message', async (req, res) => {
     if (!isClientReady) {
-        return res.status(400).json({ 
-            success: false, 
-            message: 'WhatsApp client is not ready!' 
+        return res.status(400).json({
+            success: false,
+            message: 'WhatsApp client is not ready!'
         });
     }
 
     const { number, message } = req.body;
 
     if (!number || !message) {
-        return res.status(400).json({ 
-            success: false, 
-            message: 'Number and message are required!' 
+        return res.status(400).json({
+            success: false,
+            message: 'Number and message are required!'
         });
     }
 
     try {
         const chatId = number.includes('@c.us') ? number : `${number}@c.us`;
         await client.sendMessage(chatId, message);
-        
-        res.json({ 
-            success: true, 
-            message: 'Message sent successfully!' 
+
+        res.json({
+            success: true,
+            message: 'Message sent successfully!'
         });
     } catch (error) {
         console.error('Error sending message:', error);
-        res.status(500).json({ 
-            success: false, 
+        res.status(500).json({
+            success: false,
             message: 'Failed to send message!',
-            error: error.message 
+            error: error.message
         });
     }
 });
 
 app.post('/api/broadcast', async (req, res) => {
     if (!isClientReady) {
-        return res.status(400).json({ 
-            success: false, 
-            message: 'WhatsApp client is not ready!' 
+        return res.status(400).json({
+            success: false,
+            message: 'WhatsApp client is not ready!'
         });
     }
 
     const { numbers, message, delay } = req.body;
 
     if (!numbers || !Array.isArray(numbers) || numbers.length === 0 || !message) {
-        return res.status(400).json({ 
-            success: false, 
-            message: 'Numbers array and message are required!' 
+        return res.status(400).json({
+            success: false,
+            message: 'Numbers array and message are required!'
         });
     }
 
@@ -168,7 +168,7 @@ app.post('/api/broadcast', async (req, res) => {
                 const chatId = number.includes('@c.us') ? number : `${number}@c.us`;
                 await client.sendMessage(chatId, message);
                 results.success.push(number);
-                
+
                 // Emit progress
                 io.emit('broadcast_progress', {
                     current: i + 1,
@@ -184,7 +184,7 @@ app.post('/api/broadcast', async (req, res) => {
             } catch (error) {
                 console.error(`Failed to send to ${number}:`, error);
                 results.failed.push({ number, error: error.message });
-                
+
                 io.emit('broadcast_progress', {
                     current: i + 1,
                     total: numbers.length,
@@ -195,18 +195,18 @@ app.post('/api/broadcast', async (req, res) => {
             }
         }
 
-        res.json({ 
-            success: true, 
+        res.json({
+            success: true,
             message: 'Broadcast completed!',
-            results 
+            results
         });
     } catch (error) {
         console.error('Error during broadcast:', error);
-        res.status(500).json({ 
-            success: false, 
+        res.status(500).json({
+            success: false,
             message: 'Broadcast failed!',
             error: error.message,
-            results 
+            results
         });
     }
 });
@@ -217,16 +217,16 @@ app.post('/api/logout', async (req, res) => {
         isClientReady = false;
         clientInfo = null;
         qrCodeData = '';
-        res.json({ 
-            success: true, 
-            message: 'Logged out successfully!' 
+        res.json({
+            success: true,
+            message: 'Logged out successfully!'
         });
     } catch (error) {
         console.error('Error logging out:', error);
-        res.status(500).json({ 
-            success: false, 
+        res.status(500).json({
+            success: false,
             message: 'Failed to logout!',
-            error: error.message 
+            error: error.message
         });
     }
 });
@@ -234,11 +234,11 @@ app.post('/api/logout', async (req, res) => {
 // Socket.io connection
 io.on('connection', (socket) => {
     console.log('New client connected');
-    
+
     if (qrCodeData && !isClientReady) {
         socket.emit('qr', qrCodeData);
     }
-    
+
     if (isClientReady) {
         socket.emit('ready', { message: 'WhatsApp connected!', info: clientInfo });
     }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
     <nav class="navbar navbar-dark bg-success">
         <div class="container">
@@ -23,18 +25,20 @@
                 <div class="card shadow">
                     <div class="card-body text-center">
                         <h2 class="card-title mb-4">
-                            <i class="fab fa-whatsapp text-success"></i> 
+                            <i class="fab fa-whatsapp text-success"></i>
                             WhatsApp Broadcast System
                         </h2>
 
                         <div id="status-container">
                             <% if (isClientReady) { %>
                                 <div class="alert alert-success">
-                                    <i class="fas fa-check-circle"></i> 
+                                    <i class="fas fa-check-circle"></i>
                                     WhatsApp Connected
                                 </div>
                                 <div class="client-info mb-3">
-                                    <p><strong>Connected as:</strong> <%= clientInfo?.pushname || clientInfo?.wid?.user || 'Unknown' %></p>
+                                    <p><strong>Connected as:</strong>
+                                        <%= clientInfo?.pushname || clientInfo?.wid?.user || 'Unknown' %>
+                                    </p>
                                 </div>
                                 <a href="/broadcast" class="btn btn-success btn-lg">
                                     <i class="fas fa-bullhorn"></i> Go to Broadcast
@@ -42,26 +46,26 @@
                                 <button id="logout-btn" class="btn btn-danger btn-lg ms-2">
                                     <i class="fas fa-sign-out-alt"></i> Logout
                                 </button>
-                            <% } else { %>
-                                <div id="qr-section">
-                                    <div class="alert alert-warning">
-                                        <i class="fas fa-qrcode"></i> 
-                                        Scan QR Code dengan WhatsApp Anda
-                                    </div>
-                                    <div id="qr-code-container" class="mb-3">
-                                        <div class="spinner-border text-success" role="status">
-                                            <span class="visually-hidden">Loading...</span>
+                                <% } else { %>
+                                    <div id="qr-section">
+                                        <div class="alert alert-warning">
+                                            <i class="fas fa-qrcode"></i>
+                                            Scan QR Code dengan WhatsApp Anda
                                         </div>
-                                        <p class="mt-3">Menunggu QR Code...</p>
+                                        <div id="qr-code-container" class="mb-3">
+                                            <div class="spinner-border text-success" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <p class="mt-3">Menunggu QR Code...</p>
+                                        </div>
+                                        <div class="alert alert-info">
+                                            <small>
+                                                <i class="fas fa-info-circle"></i>
+                                                Buka WhatsApp > Titik tiga > Perangkat Tertaut > Tautkan Perangkat
+                                            </small>
+                                        </div>
                                     </div>
-                                    <div class="alert alert-info">
-                                        <small>
-                                            <i class="fas fa-info-circle"></i> 
-                                            Buka WhatsApp > Titik tiga > Perangkat Tertaut > Tautkan Perangkat
-                                        </small>
-                                    </div>
-                                </div>
-                            <% } %>
+                                    <% } %>
                         </div>
 
                         <div id="message-container" class="mt-3"></div>
@@ -73,19 +77,19 @@
                         <h5 class="card-title">Fitur Aplikasi</h5>
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item">
-                                <i class="fas fa-check text-success"></i> 
+                                <i class="fas fa-check text-success"></i>
                                 Kirim pesan broadcast ke banyak nomor sekaligus
                             </li>
                             <li class="list-group-item">
-                                <i class="fas fa-check text-success"></i> 
+                                <i class="fas fa-check text-success"></i>
                                 QR Code authentication melalui web
                             </li>
                             <li class="list-group-item">
-                                <i class="fas fa-check text-success"></i> 
+                                <i class="fas fa-check text-success"></i>
                                 Real-time status update
                             </li>
                             <li class="list-group-item">
-                                <i class="fas fa-check text-success"></i> 
+                                <i class="fas fa-check text-success"></i>
                                 Delay antar pesan untuk keamanan
                             </li>
                         </ul>
@@ -99,4 +103,5 @@
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/main.js"></script>
 </body>
+
 </html>
