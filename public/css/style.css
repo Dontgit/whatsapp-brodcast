@@ -1,0 +1,113 @@
+body {
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.fab.fa-whatsapp {
+    font-size: 1.8rem;
+}
+
+.card {
+    border-radius: 15px;
+    border: none;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+
+#qr-code-container {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#qr-code-container img {
+    max-width: 300px;
+    border: 3px solid #25D366;
+    border-radius: 10px;
+    padding: 10px;
+    background: white;
+}
+
+.client-info {
+    background-color: #e7f5e9;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.btn-success {
+    background-color: #25D366;
+    border-color: #25D366;
+}
+
+.btn-success:hover {
+    background-color: #1faa52;
+    border-color: #1faa52;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.list-group-item {
+    border: none;
+    padding: 10px 15px;
+}
+
+#progress-log {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.log-item {
+    padding: 5px;
+    margin: 2px 0;
+    border-radius: 3px;
+    font-size: 0.9rem;
+}
+
+.log-item.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.log-item.failed {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+textarea {
+    font-family: monospace;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    #qr-code-container img {
+        max-width: 250px;
+    }
+}
